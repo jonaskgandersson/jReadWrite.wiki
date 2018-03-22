@@ -1,4 +1,6 @@
 # jReadWrite
+JSON Library for use with [Mbed-OS](https://os.mbed.com/)
+
 Credit to [Tony Wilk](https://www.codeproject.com/Members/tonywilk)
 
 ## Introduction
@@ -8,7 +10,8 @@ jReadWrite is an Mbed library composed of [jWrite]( https://github.com/jonaskgan
 
 **jRead** is a simple in-place JSON element reader, it maintains the input JSON as unaltered text and allows queries to be made on it directly. Written in C, jRead is small, fast and does not allocate any memory - making it an ideal choice for embedded applications or those cases where all you want is to read a few values from a chunk of JSON without having to learn a large API and have your program generate lots of interlinked structures to represent the JSON.
 
-## Using the Code 
+## Using the Code
+Here is an Mbed example project [mbed-json-example](https://github.com/jonaskgandersson/mbed-json-example)
 ### jWrite
 Jumping straight in:
 ```c
@@ -61,6 +64,13 @@ Basically, the API is a single function call:
 ```c
 jRead( pJsonText, pQueryString, pOutputStruct );
 ```
+The Query String defines how to traverse the JSON to end up with a value which is returned to pOutputStruct . Elements of a query can be as follows:
+
+```c
+"{'keyname'"           Object element "keyname", returns value of that key
+"{NUMBER"              Object element[NUMBER], returns keyname of that element
+"[NUMBER"              Array element[NUMBER], returns value from array
+```
 
 Examples of What jRead Does
 Assume we have a simple JSON string we have read into some buffer pJson like:
@@ -90,14 +100,6 @@ result.byteLen=  16
 result.pValue -> "This is a string"
 ```
 Note that nothing is copied, the result structure simply gives you a pointer to the start of the element and its length.
-
-The Query String defines how to traverse the JSON to end up with a value which is returned. Elements of a query can be as follows:
-
-```c
-"{'keyname'"           Object element "keyname", returns value of that key
-"{NUMBER"              Object element[NUMBER], returns keyname of that element
-"[NUMBER"              Array element[NUMBER], returns value from array
-```
 
 The helper functions make it easy to extract single values into C variables like:
 
