@@ -54,3 +54,57 @@ jwEnd();                                         // end the array
 err= jwClose();                                  // close root object - done
 ```
 However, that is not very flexible and does not allow for multiple uses of jWrite functions at the same time.
+
+### jRead
+Basically, the API is a single function call:
+
+```c
+jRead( pJsonText, pQueryString, pOutputStruct );
+```
+
+Examples of What jRead Does
+Assume we have a simple JSON string we have read into some buffer pJson like:
+
+```c
+{
+    "astring":"This is a string",
+    "anumber":42,
+    "myarray":[ "zero", 1, {"description":"element 2"}, null ],
+    "yesno":true,
+    "PI":"3.1415926",
+    "foo":null
+}
+```
+we can get the value of any element using jRead, e.g.,
+
+```c
+struct jReadElement result;
+jRead( pJson, "{'astring'", &result );
+```
+In this case, the result would be:
+
+```c
+result.dataType= JREAD_STRING
+result.elements= 1
+result.byteLen=  16
+result.pValue -> "This is a string"
+```
+Note that nothing is copied, the result structure simply gives you a pointer to the start of the element and its length.
+
+The Query String defines how to traverse the JSON to end up with a value which is returned. Elements of a query can be as follows:
+
+```c
+"{'keyname'"           Object element "keyname", returns value of that key
+"{NUMBER"              Object element[NUMBER], returns keyname of that element
+"[NUMBER"              Array element[NUMBER], returns value from array
+```
+
+The helper functions make it easy to extract single values into C variables like:
+
+```c
+jRead_string( pJson, "{'astring'", destString, MAXLEN );
+my_int= jRead_int( pJson, "{'myarray'[1" );
+my_long= jRead_long( pJson, "{'anumber'" );
+my_double= jRead_double( pJson, "{'PI'[3" );
+```
+Note that the 'int' helper does some 'type coersion' - since everything is a string anyway, calling jReadInt() will always return a value: it will return 42 for the JSON 42 or "42" and returns zero for "foo". It also returns 1 for true and 0 for false or null.
