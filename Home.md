@@ -104,9 +104,9 @@ Note that nothing is copied, the result structure simply gives you a pointer to 
 The helper functions make it easy to extract single values into C variables like:
 
 ```c
-jRead_string( pJson, "{'astring'", destString, MAXLEN );
-my_int= jRead_int( pJson, "{'myarray'[1" );
-my_long= jRead_long( pJson, "{'anumber'" );
-my_double= jRead_double( pJson, "{'PI'[3" );
+jRead_string( pJson, "{'astring'", destString, MAXLEN, NULL );	// This is a string
+my_int = jRead_int( pJson, "{'myarray'[1", NULL );		// 1
+my_long = jRead_long( pJson, "{'anumber'", NULL );		// 42
+my_double = jRead_double( pJson, "{'PI'", NULL );		// 3.1415926
 ```
 Note that the 'int' helper does some 'type coersion' - since everything is a string anyway, calling jReadInt() will always return a value: it will return 42 for the JSON 42 or "42" and returns zero for "foo". It also returns 1 for true and 0 for false or null.
