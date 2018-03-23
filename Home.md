@@ -110,3 +110,28 @@ my_long = jRead_long( pJson, "{'anumber'", NULL );		// 42
 my_double = jRead_double( pJson, "{'PI'", NULL );		// 3.1415926
 ```
 Note that the 'int' helper does some 'type coersion' - since everything is a string anyway, calling jReadInt() will always return a value: it will return 42 for the JSON 42 or "42" and returns zero for "foo". It also returns 1 for true and 0 for false or null.
+
+## Compiled with
+
+* Mbed CLI [GNU Arm Embedded toolchain (GCC)](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads)
+
+## Contributing
+
+Please read [CONTRIBUTING.md](https://gist.github.com/PurpleBooth/b24679402957c63ec426) for details on our code of conduct, and the process for submitting pull requests to us.
+
+## Versioning
+
+We use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags on this repository](https://github.com/your/project/tags). 
+
+## Authors
+
+* **Jonas Andersson** - *Initial work* - [Tony Wilk](https://www.codeproject.com/Members/tonywilk)
+
+
+## License
+
+This project is licensed under the Apache License - see the [LICENSE](https://github.com/jonaskgandersson/jReadWrite/blob/master/LICENSE) file for details
+
+## Acknowledgments
+
+* Hat tip to [Tony Wilk](https://www.codeproject.com/Members/tonywilk) for sharing his great code.
