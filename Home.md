@@ -10,8 +10,20 @@ jReadWrite is an Mbed library composed of [jWrite]( https://github.com/jonaskgan
 
 **jRead** is a simple in-place JSON element reader, it maintains the input JSON as unaltered text and allows queries to be made on it directly. Written in C, jRead is small, fast and does not allocate any memory - making it an ideal choice for embedded applications or those cases where all you want is to read a few values from a chunk of JSON without having to learn a large API and have your program generate lots of interlinked structures to represent the JSON.
 
-## Using the Code
+## Getting Started
 Here is an Mbed example project [mbed-json-example](https://github.com/jonaskgandersson/mbed-json-example)
+#### Adding a library to your project
+Use `mbed add` to add the latest revision of a library:
+
+```
+$ mbed add https://github.com/jonaskgandersson/jReadWrite
+```
+
+Use the `URL#hash` format to add a library from a URL at a specific revision hash:
+
+```
+$ mbed add https://github.com/jonaskgandersson/jReadWrite/#6dd542b2814768fdc6ca0aaea7529dfcb9bee37f
+```
 ### jWrite
 Jumping straight in:
 ```c
@@ -117,7 +129,7 @@ Note that the 'int' helper does some 'type coersion' - since everything is a str
 
 ## Contributing
 
-Please read [CONTRIBUTING.md](https://gist.github.com/PurpleBooth/b24679402957c63ec426) for details on our code of conduct, and the process for submitting pull requests to us.
+When contributing to this repository, please first discuss the change you wish to make via issue, email, or any other method with the owners of this repository before making a change.
 
 ## Versioning
 
